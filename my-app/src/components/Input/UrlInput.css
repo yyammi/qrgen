@@ -1,0 +1,64 @@
+/* ===== Input Section ===== */
+.input-section {
+  width: 100%;
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.input-section__label {
+  display: block;
+  font-size: 11px;
+  color: #fff;
+  margin-bottom: 12px;
+  letter-spacing: 0.02em;
+}
+
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.input-group__field {
+  width: 100%;
+  padding: 14px 44px 14px 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 13px;
+  outline: none;
+  transition: all var(--transition-fast);
+}
+
+.input-group__field::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.input-group__field:focus {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.input-group__action {
+  position: absolute;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.input-group__action:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}

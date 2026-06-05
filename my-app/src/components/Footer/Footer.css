@@ -1,0 +1,42 @@
+/* Footer Bar matching the design */
+.footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  margin: 0 24px 24px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+  color: var(--text-primary);
+  font-size: 13px;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-bar__star {
+  color: var(--accent);
+}
+
+.footer-bar__social {
+  color: var(--text-secondary);
+  transition: color var(--transition-fast);
+  display: flex;
+  align-items: center;
+}
+
+.footer-bar__social:hover {
+  color: var(--accent-light);
+}
+
+@media (max-width: 600px) {
+  .footer-bar {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+    padding: 16px;
+    margin: 0 16px 16px;
+  }
+}

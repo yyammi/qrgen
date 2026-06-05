@@ -1,0 +1,315 @@
+/* Panel floating position matching design 2 */
+.customize-panel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(30%, -50%); /* Offset to the right of the QR code */
+  width: 260px;
+  max-height: 80vh;
+  overflow-y: auto;
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-xl);
+  padding: 20px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  animation: fadeIn 0.2s ease-out;
+  z-index: 10;
+}
+
+/* Scrollbar styles for the panel */
+.customize-panel::-webkit-scrollbar {
+  width: 4px;
+}
+.customize-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+.customize-panel::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+}
+
+.customize-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.customize-panel__title {
+  font-size: 11px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.customize-panel__close {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  transition: color var(--transition-fast);
+}
+
+.customize-panel__close:hover {
+  color: #fff;
+}
+
+/* Groups */
+.customize-group {
+  margin-bottom: 16px;
+}
+
+.customize-group__label {
+  display: block;
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 8px;
+}
+
+/* Color Picker */
+.color-picker-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.color-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+  padding: 0;
+}
+
+.color-swatch:hover {
+  transform: scale(1.12);
+}
+
+.color-swatch.active {
+  border-color: #fff;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
+}
+
+.color-swatch.active::after {
+  content: '✓';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+}
+
+/* Margin selector */
+.margin-selector {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.margin-selector input[type="range"] {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  outline: none;
+}
+
+.margin-selector input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #5c24ff;
+  cursor: pointer;
+}
+
+.margin-selector__value {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+  min-width: 20px;
+  text-align: center;
+}
+
+/* Shape Options (Square boxes) */
+.shape-options {
+  display: flex;
+  gap: 8px;
+}
+
+.shape-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  padding: 0;
+}
+
+.shape-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.shape-btn.active {
+  border-color: #5c24ff;
+  background: rgba(92, 36, 255, 0.15);
+}
+
+/* Dummy shapes for UI */
+.shape-icon {
+  width: 14px;
+  height: 14px;
+  border: 1px solid #fff;
+}
+.shape-icon.square { border-radius: 2px; }
+.shape-icon.round-tr { border-radius: 2px 8px 2px 2px; }
+.shape-icon.round-all { border-radius: 6px; }
+.shape-icon.circle { border-radius: 50%; }
+
+.dot-icon {
+  width: 14px;
+  height: 14px;
+  background: #fff;
+}
+.dot-icon.square { border-radius: 2px; }
+.dot-icon.circle { border-radius: 50%; }
+.dot-icon.diamond { transform: rotate(45deg); border-radius: 2px; width: 10px; height: 10px; }
+.dot-icon.small { width: 8px; height: 8px; border-radius: 50%; }
+
+.frame-icon {
+  width: 16px;
+  height: 16px;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+.frame-icon.solid { border: 1px solid #fff; }
+.frame-icon.dashed { border: 1px dashed #fff; }
+.frame-icon.brackets { 
+  border: none;
+  position: relative;
+}
+.frame-icon.brackets::before, .frame-icon.brackets::after {
+  content: '';
+  position: absolute;
+  width: 100%; height: 100%;
+  border: 1px solid #fff;
+}
+.frame-icon.brackets::before { clip-path: polygon(0 0, 30% 0, 30% 100%, 0 100%); }
+.frame-icon.brackets::after { clip-path: polygon(70% 0, 100% 0, 100% 100%, 70% 100%); }
+
+/* Logo Group */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.toggle-row__text {
+  font-size: 10px;
+  color: #fff;
+}
+
+.toggle {
+  position: relative;
+  width: 32px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle__slider {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  transition: all var(--transition-fast);
+}
+
+.toggle__slider::before {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  top: 2px;
+  left: 2px;
+  transition: all var(--transition-fast);
+}
+
+.toggle input:checked + .toggle__slider {
+  background: #5c24ff;
+}
+
+.toggle input:checked + .toggle__slider::before {
+  transform: translateX(14px);
+}
+
+.logo-upload-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-upload__btn {
+  padding: 8px 12px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-sm);
+  color: #fff;
+  font-size: 10px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.logo-upload__btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.logo-preview {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: transparent;
+}
+
+.logo-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 768px) {
+  .customize-panel {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 320px;
+  }
+}

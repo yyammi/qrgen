@@ -1,0 +1,22 @@
+.header {
+  display: flex;
+  justify-content: center;
+  padding: 32px 0 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.header__pill {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 30px;
+  padding: 8px 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.header__pill svg {
+  color: #fff;
+}
