@@ -157,7 +157,9 @@
   top: 0;
   left: 0;
   border: 4px solid var(--accent-light);
+  border-radius: var(--radius-lg);
   pointer-events: none;
+  box-sizing: border-box;
 }
 .qr-frame-brackets::before {
   clip-path: polygon(0 0, 25% 0, 25% 100%, 0 100%);

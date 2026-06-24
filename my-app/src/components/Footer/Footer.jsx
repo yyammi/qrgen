@@ -5,9 +5,9 @@ export default function Footer() {
   return (
     <footer className="footer-bar">
       <span className="footer-bar__star">✦</span>
-      <span>Proyecto guardado de Yamoi - KBY 2026</span>
+      <span>Proyecto guardado de Yami - KBY 2026</span>
       <a 
-        href="https://instagram.com/yamoi.kby" 
+        href="https://instagram.com/ncyamii" 
         target="_blank" 
         rel="noopener noreferrer" 
         className="footer-bar__social"

@@ -22,7 +22,8 @@ function CustomizePanel({
   logoDataUrl, setLogoDataUrl,
   qrBorder, setQrBorder,
   qrDots, setQrDots,
-  qrFrame, setQrFrame
+  qrFrame, setQrFrame,
+  qrName, setQrName
 }) {
   const fileInputRef = useRef(null)
 
@@ -53,6 +54,19 @@ function CustomizePanel({
         <button className="customize-panel__close" onClick={onClose} aria-label="Cerrar">
           <CloseIcon />
         </button>
+      </div>
+
+      <div className="customize-group">
+        <label className="customize-group__label" htmlFor="qr-name-input">Nombre del QR</label>
+        <input
+          id="qr-name-input"
+          type="text"
+          className="customize-input-text"
+          placeholder="Ej: Mi Tarea, Menú del Día"
+          value={qrName}
+          onChange={(e) => setQrName(e.target.value)}
+          autoComplete="off"
+        />
       </div>
 
       <div className="customize-group">
@@ -128,7 +142,13 @@ function CustomizePanel({
             <input
               type="checkbox"
               checked={includeLogo}
-              onChange={(e) => setIncludeLogo(e.target.checked)}
+              onChange={(e) => {
+                const checked = e.target.checked
+                setIncludeLogo(checked)
+                if (checked && !logoDataUrl && fileInputRef.current) {
+                  fileInputRef.current.click()
+                }
+              }}
             />
             <span className="toggle__slider"></span>
           </label>

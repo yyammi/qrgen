@@ -1,8 +1,8 @@
 import { useRef } from 'react'
-import { QRCodeCanvas } from 'qrcode.react'
 import { jsPDF } from 'jspdf'
 import { CloseIcon, ImageIcon, FileIcon } from '../Icons/Icons'
 import Button from '../Button/Button'
+import StyledQRCode from '../QRCard/StyledQRCode'
 import './DownloadModal.css'
 
 function DownloadModal({
@@ -15,7 +15,9 @@ function DownloadModal({
   includeLogo,
   logoDataUrl,
   qrBorder,
+  qrDots,
   qrFrame,
+  qrName,
   showToast
 }) {
   const previewRef = useRef(null)
@@ -29,16 +31,24 @@ function DownloadModal({
 
     const newCanvas = document.createElement('canvas')
     const padding = 40
+    const textHeight = qrName ? 30 : 0
     newCanvas.width = canvas.width + padding * 2
-    newCanvas.height = canvas.height + padding * 2
+    newCanvas.height = canvas.height + padding * 2 + textHeight
     const ctx = newCanvas.getContext('2d')
 
     ctx.fillStyle = qrBgColor
     ctx.fillRect(0, 0, newCanvas.width, newCanvas.height)
     ctx.drawImage(canvas, padding, padding)
 
+    if (qrName) {
+      ctx.fillStyle = qrColor
+      ctx.font = 'bold 16px Inter, system-ui, sans-serif'
+      ctx.textAlign = 'center'
+      ctx.fillText(qrName, newCanvas.width / 2, canvas.height + padding + 18)
+    }
+
     const link = document.createElement('a')
-    link.download = 'qr-code.jpg'
+    link.download = (qrName ? qrName.toLowerCase().replace(/[^a-z0-9]+/g, '-') : 'qr-code') + '.jpg'
     link.href = newCanvas.toDataURL('image/jpeg', 0.95)
     link.click()
     showToast('¡Descargado como JPG!')
@@ -76,7 +86,7 @@ function DownloadModal({
     pdf.setFont('helvetica', 'bold')
     pdf.setFontSize(18)
     pdf.setTextColor(40, 40, 40)
-    pdf.text('Código QR', pdfWidth / 2, y - 15, { align: 'center' })
+    pdf.text(qrName || 'Código QR', pdfWidth / 2, y - 15, { align: 'center' })
 
     pdf.addImage(imgData, 'JPEG', x, y, qrSizeMM, qrSizeMM)
 
@@ -90,7 +100,7 @@ function DownloadModal({
     pdf.setTextColor(160, 160, 160)
     pdf.text('Generado con YAMOI · KBY 2026', pdfWidth / 2, pdfHeight - 15, { align: 'center' })
 
-    pdf.save('qr-code.pdf')
+    pdf.save((qrName ? qrName.toLowerCase().replace(/[^a-z0-9]+/g, '-') : 'qr-code') + '.pdf')
     showToast('¡Descargado como PDF!')
     onClose()
   }
@@ -108,25 +118,30 @@ function DownloadModal({
         </div>
 
         <div className="download-modal__preview-container">
-          <div className={`download-modal__preview-wrapper qr-border-${qrBorder} qr-frame-${qrFrame}`} ref={previewRef}>
-            <QRCodeCanvas
+          <div className={`download-modal__preview-wrapper qr-border-${qrBorder} qr-frame-${qrFrame}`} ref={previewRef} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', background: qrBgColor, padding: '16px', borderRadius: '12px' }}>
+            <StyledQRCode
               value={qrValue}
               size={200}
               bgColor={qrBgColor}
               fgColor={qrColor}
-              level="H"
-              marginSize={qrMargin}
-              imageSettings={
-                includeLogo && logoDataUrl
-                  ? {
-                      src: logoDataUrl,
-                      height: 40,
-                      width: 40,
-                      excavate: true,
-                    }
-                  : undefined
-              }
+              margin={qrMargin}
+              logoUrl={includeLogo ? logoDataUrl : null}
+              qrDots={qrDots}
             />
+            {qrName && (
+              <div style={{ 
+                textAlign: 'center', 
+                marginTop: '12px', 
+                color: qrColor, 
+                fontFamily: 'Inter, system-ui, sans-serif', 
+                fontWeight: '600',
+                fontSize: '13px',
+                wordBreak: 'break-all',
+                maxWidth: '200px'
+              }}>
+                {qrName}
+              </div>
+            )}
           </div>
           <p className="download-modal__url-preview">{qrValue}</p>
         </div>

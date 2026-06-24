@@ -204,8 +204,12 @@
 .frame-icon.brackets::before, .frame-icon.brackets::after {
   content: '';
   position: absolute;
+  top: 0;
+  left: 0;
   width: 100%; height: 100%;
   border: 1px solid #fff;
+  box-sizing: border-box;
+  border-radius: 2px;
 }
 .frame-icon.brackets::before { clip-path: polygon(0 0, 30% 0, 30% 100%, 0 100%); }
 .frame-icon.brackets::after { clip-path: polygon(70% 0, 100% 0, 100% 100%, 70% 100%); }
@@ -312,4 +316,22 @@
     width: 90%;
     max-width: 320px;
   }
+}
+
+.customize-input-text {
+  width: 100%;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-sm);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 11px;
+  outline: none;
+  transition: all var(--transition-fast);
+}
+
+.customize-input-text:focus {
+  border-color: #5c24ff;
+  background: rgba(255, 255, 255, 0.08);
 }

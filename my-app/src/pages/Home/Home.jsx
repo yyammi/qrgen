@@ -29,6 +29,7 @@ export default function Home() {
   const [qrBorder, setQrBorder] = useState('square')
   const [qrDots, setQrDots] = useState('square')
   const [qrFrame, setQrFrame] = useState('none')
+  const [qrName, setQrName] = useState('') // Nombre/Etiqueta del QR
 
   const showToast = useCallback((message) => {
     setToast(message)
@@ -60,6 +61,7 @@ export default function Home() {
           qrBorder={qrBorder}
           qrDots={qrDots}
           qrFrame={qrFrame}
+          qrName={qrName}
           onOpenCustomize={() => setShowCustomize(true)}
           onOpenDownload={() => setShowDownloadModal(true)}
         />
@@ -88,6 +90,8 @@ export default function Home() {
         setQrDots={setQrDots}
         qrFrame={qrFrame}
         setQrFrame={setQrFrame}
+        qrName={qrName}
+        setQrName={setQrName}
       />
 
       <DownloadModal
@@ -100,7 +104,9 @@ export default function Home() {
         includeLogo={includeLogo}
         logoDataUrl={logoDataUrl}
         qrBorder={qrBorder}
+        qrDots={qrDots}
         qrFrame={qrFrame}
+        qrName={qrName}
         showToast={showToast}
       />
     </div>
